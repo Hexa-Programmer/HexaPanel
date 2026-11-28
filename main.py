@@ -1,5 +1,5 @@
 import curses
-from system_information import cpu_percentage
+from system_information import cpu_percentage, memory_usage
 from collections import deque
 
 def main(stdscr):
@@ -30,10 +30,17 @@ def main(stdscr):
     cpu_graph_left = 2
 
 
-    #GPU Panel
+    #Memory Panel
     panel2 = curses.newwin(height // 2, width // 2 - 1, 6, width//2+1)
     panel2.box()
-    panel2.addstr(1, 2, "Panel 2")
+    panel2.addstr(1, 2, "Memory Usage")
+    memory_graph_width = width // 2 - 5
+    memory_graph_height = height // 2 - 4
+    memory_history = deque([0] * memory_graph_width, maxlen=memory_graph_width)
+    memory_graph_top = 4
+    memory_graph_bottom = height // 2 - 2
+    memory_graph_height = cpu_graph_bottom - cpu_graph_top + 1
+    memory_graph_left = 2
     panel2.refresh()
 
     # Other Info Panel
@@ -43,6 +50,7 @@ def main(stdscr):
     panel3.refresh()
 
     panel1.nodelay(True)
+    panel2.nodelay(True)
     while True:
         #CPU Info
         cpu = cpu_percentage()
@@ -59,6 +67,19 @@ def main(stdscr):
                     panel1.addstr(y, x, " ")
         panel1.refresh() 
 
+        memory = memory_usage()
+        memory_history.append(memory)
+        panel2.addstr(2, 2, f"RAM: {memory:.2f}%     ")
+        for col, value in enumerate(memory_history):
+            x = memory_graph_left + col
+            bar_height = int((value / 100) * memory_graph_height)
+            for row_offset in range(memory_graph_height):
+                y = memory_graph_bottom - row_offset
+                if row_offset < bar_height:
+                    panel2.addstr(y, x, "█")
+                else:
+                    panel2.addstr(y, x, " ")
+        panel2.refresh() 
 
 
 
