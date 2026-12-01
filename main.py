@@ -1,5 +1,5 @@
 import curses
-from system_information import cpu_percentage, memory_usage
+from system_information import cpu_percentage, memory_percentage, memory_available, memory_used, processor, host_model
 from collections import deque
 
 def main(stdscr):
@@ -44,18 +44,28 @@ def main(stdscr):
     panel2.refresh()
 
     # Other Info Panel
-    panel3 = curses.newwin(height // 2 - 6 , width - 2, height // 2 + 6, 1)
+    panel3 = curses.newwin(height // 2 - 6 , (width//3)*2 - 2, height // 2 + 6, 1)
     panel3.box()
     panel3.addstr(1, 2, "Panel 3")
     panel3.refresh()
 
+    host = host_model()
+    proc = processor()
+    panel4 = curses.newwin(height // 2 - 6 , width//3 - 2, height // 2 + 6, (width//3)*2)
+    panel4.box()
+    panel4.addstr(1, 2, "System Information")
+    panel4.addstr(2, 2, f"Model: {host}")
+    panel4.addstr(3, 2, f"Processor: {proc}")
+    panel4.refresh()
+
     panel1.nodelay(True)
     panel2.nodelay(True)
     while True:
+        panel_width = width // 2 - 1
         #CPU Info
         cpu = cpu_percentage()
         cpu_history.append(cpu)
-        panel1.addstr(2, 2, f"CPU Usage: {cpu}%     ")
+        panel1.addstr(2, 2, f"CPU Usage: {cpu}%     ") 
         for col, value in enumerate(cpu_history):
             x = cpu_graph_left + col
             bar_height = int((value / 100) * cpu_graph_height)
@@ -67,9 +77,14 @@ def main(stdscr):
                     panel1.addstr(y, x, " ")
         panel1.refresh() 
 
-        memory = memory_usage()
+        memory = memory_percentage()
         memory_history.append(memory)
         panel2.addstr(2, 2, f"RAM: {memory:.2f}%     ")
+        mu = memory_used()
+        ma = memory_available()
+        ram_text = f"{mu:.2f} / {ma:.2f} GB"
+        panel2.addstr(2, panel_width - len(ram_text) - 2, ram_text)
+
         for col, value in enumerate(memory_history):
             x = memory_graph_left + col
             bar_height = int((value / 100) * memory_graph_height)
@@ -80,7 +95,6 @@ def main(stdscr):
                 else:
                     panel2.addstr(y, x, " ")
         panel2.refresh() 
-
 
 
         key = panel1.getch()
