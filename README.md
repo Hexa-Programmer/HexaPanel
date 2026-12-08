@@ -11,12 +11,29 @@
 ---
 
 ## How to Install:
-On mac/linux;
 
-```
-curl -L -o hexapanel https://github.com/Hexa-Programmer/HexaPanel?tab=readme-ov-file
+### macOS (Apple Silicon)
+```bash
+curl -fL -o hexapanel https://github.com
 chmod +x hexapanel
 ./hexapanel
+```
+
+### Linux (x86_64)
+```bash
+curl -fL -o hexapanel https://github.com
+chmod +x hexapanel
+./hexapanel
+```
+
+### From Source
+```bash
+git clone https://github.com
+cd HexaPanel
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python3 main.py
 ```
 
 ---
