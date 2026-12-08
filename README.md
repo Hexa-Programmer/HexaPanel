@@ -14,21 +14,21 @@
 
 ### macOS (Apple Silicon)
 ```bash
-curl -fL -o hexapanel https://github.com
+curl -fL -o hexapanel https://github.com/Hexa-Programmer/HexaPanel?tab=readme-ov-file
 chmod +x hexapanel
 ./hexapanel
 ```
 
 ### Linux (x86_64)
 ```bash
-curl -fL -o hexapanel https://github.com
+curl -fL -o hexapanel https://github.com/Hexa-Programmer/HexaPanel?tab=readme-ov-file
 chmod +x hexapanel
 ./hexapanel
 ```
 
 ### From Source
 ```bash
-git clone https://github.com
+git clone https://github.com/Hexa-Programmer/HexaPanel?tab=readme-ov-file
 cd HexaPanel
 python3 -m venv .venv
 source .venv/bin/activate
