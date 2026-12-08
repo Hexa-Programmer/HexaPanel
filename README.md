@@ -1,5 +1,5 @@
 # HexaPanel
-
+![HexaPanel Display](SCREENSHOT.png)
 ## A system status panel that shows your system status in real time!
 
 ---
