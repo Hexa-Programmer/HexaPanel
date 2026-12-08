@@ -1,11 +1,11 @@
 import curses
-from system_information import cpu_percentage, memory_percentage, memory_available, memory_used, processor, host_model
+from system_information import cpu_percentage, memory_percentage, memory_available, memory_used, processor, host_model, disk_free, disk_percentage, disk_total, disk_used
 from collections import deque
 
 def main(stdscr):
     stdscr.clear()
     cpu = cpu_percentage()
-    stdscr.addstr(1,1, "HexaPanel")
+    stdscr.addstr(2,2, "HexaPanel")
     text = "Press Shift + Q to quit"
     height, width = stdscr.getmaxyx()
     stdscr.addstr(2, width - len(text) - 5, text)
@@ -43,12 +43,21 @@ def main(stdscr):
     memory_graph_left = 2
     panel2.refresh()
 
-    # Other Info Panel
+    # SSD Info
+    dp = disk_percentage()
+    du = int(disk_used())
+    dt = int(disk_total())
+    df = int(disk_free())
     panel3 = curses.newwin(height // 2 - 6 , (width//3)*2 - 2, height // 2 + 6, 1)
     panel3.box()
-    panel3.addstr(1, 2, "Panel 3")
+    panel3.addstr(1, 2, "Drive Information")
+    panel3.addstr(2, 2, f"{dp} % Used")
+    panel3.addstr(3, 2, f"{du}GB  /  {dt}GB Used")
+    panel3.addstr(4, 2, f"Free Space: {df}")
     panel3.refresh()
 
+
+    # Other Info Panel
     host = host_model()
     proc = processor()
     panel4 = curses.newwin(height // 2 - 6 , width//3 - 2, height // 2 + 6, (width//3)*2)

@@ -24,3 +24,15 @@ def processor():
 
 def host_model():
     return socket.gethostname()
+
+def disk_percentage(path="/"):
+    return psutil.disk_usage(path).percent
+
+def disk_total(path="/"):
+    return psutil.disk_usage(path).total / (1024**3)
+
+def disk_used(path="/"):
+    return psutil.disk_usage(path).used / (1024**3)
+
+def disk_free(path="/"):
+    return psutil.disk_usage(path).free / (1024**3)
