@@ -10,8 +10,8 @@
 
 ---
 
-How to install:
-On mac/linux
+## How to Install:
+On mac/linux;
 
 ```
 git clone https://github.com/Hexa-Programmer/HexaPanel.git
