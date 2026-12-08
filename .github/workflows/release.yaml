@@ -16,17 +16,24 @@ jobs:
         include:
           - os: ubuntu-latest
             asset: hexapanel-linux-x86_64
+            container: python:3.12-bookworm
           - os: macos-latest
             asset: hexapanel-macos-arm64
 
     runs-on: ${{ matrix.os }}
+    container: ${{ matrix.container || null }}
 
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
+        if: ${{ !matrix.container }}
         with:
           python-version: "3.12"
+
+      - name: Install binutils (Linux container)
+        if: ${{ matrix.container }}
+        run: apt-get update && apt-get install -y binutils
 
       - name: Install dependencies
         run: |
