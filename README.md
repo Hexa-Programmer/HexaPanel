@@ -14,7 +14,7 @@
 On mac/linux;
 
 ```
-curl -L -o hexapanel https://github.com
+curl -L -o hexapanel https://github.com/Hexa-Programmer/HexaPanel?tab=readme-ov-file
 chmod +x hexapanel
 ./hexapanel
 ```
