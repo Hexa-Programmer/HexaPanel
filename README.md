@@ -14,10 +14,9 @@
 On mac/linux;
 
 ```
-git clone https://github.com/Hexa-Programmer/HexaPanel.git
-cd HexaPanel
-pip install cpuinfo
-python main.py
+curl -L -o hexapanel https://github.com
+chmod +x hexapanel
+./hexapanel
 ```
 
 ---

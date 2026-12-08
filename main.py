@@ -111,4 +111,12 @@ def main(stdscr):
             break
         curses.napms(500)
 
-curses.wrapper(main)
+import sys
+
+VERSION = "0.1.0"
+
+if __name__ == "__main__":
+    if "--version" in sys.argv:
+        print(f"hexapanel {VERSION}")
+        raise SystemExit(0)
+    curses.wrapper(main)
